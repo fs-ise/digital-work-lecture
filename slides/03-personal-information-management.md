@@ -3,7 +3,7 @@ marp: true
 header: 'IDW-03: Personal Information Management'
 theme: ub-theme
 paginate: true
-footer: "<a href='https://github.com/digital-work-lab/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/digital-work-lab/digital-work-lecture/edit/main/slides/03-personal-information-management.md' target='_blank'>🛠️</a>"
+footer: "<a href='https://github.com/fs-ise/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/fs-ise/digital-work-lecture/edit/main/slides/03-personal-information-management.md' target='_blank'>🛠️</a>"
 ---
 
 <!-- _class: lead -->
@@ -166,7 +166,7 @@ This is a typical case in which a second-brain approach, or an information heter
 
 To explore how second-brain approaches work in practice, we transfer Lisa's case to an obsidian vault (i.e., repository), using the files provided in the VC course.
 
-As a preliminary step, [download the materials](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2Fdigital-work-lab%2Fdigital-work-lecture%2Ftree%2Fmain%2Fexercises%2Fobsidian_exercise), and move them to a new obsidian vault. Briefly explore the contents of the files and familiarize with the obsidian functionality.
+As a preliminary step, [download the materials](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2Ffs-ise%2Fdigital-work-lecture%2Ftree%2Fmain%2Fexercises%2Fobsidian_exercise), and move them to a new obsidian vault. Briefly explore the contents of the files and familiarize with the obsidian functionality.
 
 ---
 
@@ -214,7 +214,7 @@ Next, we would like to create a canvas as a more stable structural representatio
 - Assign each course to one of the three semesters (by creating groups).
 - Add the goals to the canvas and connect them to the requisite courses.
 
-> Note: The notes for goals and courses and the semester canvas is available [here](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2Fdigital-work-lab%2Fdigital-work-lecture%2Ftree%2Fmain%2Fexercises%2Fobsidian_exercise_solution).
+> Note: The notes for goals and courses and the semester canvas is available [here](https://download-directory.github.io/?url=https%3A%2F%2Fgithub.com%2Ffs-ise%2Fdigital-work-lecture%2Ftree%2Fmain%2Fexercises%2Fobsidian_exercise_solution).
 
 <!-- 
 ## Aufgabenstellung Bonuspunkte:

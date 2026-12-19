@@ -3,7 +3,7 @@ marp: true
 header: 'IDW-05: Remote Teams'
 theme: ub-theme
 paginate: true
-footer: "<a href='https://github.com/digital-work-lab/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/digital-work-lab/digital-work-lecture/edit/main/slides/05-remote-teams.md' target='_blank'>🛠️</a>"
+footer: "<a href='https://github.com/fs-ise/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/fs-ise/digital-work-lecture/edit/main/slides/05-remote-teams.md' target='_blank'>🛠️</a>"
 ---
 
 <!-- _class: lead -->
@@ -189,7 +189,7 @@ TODO : cover Adam Grant / giver, taker, matcher
 
 🧑‍🎓️ **Continuous learning**: We believe in continuous growth, setting aside time to learn on a regular basis, and curating helpful resources.
 
-**Task**: How could the **values** ([link](https://digital-work-lab.github.io/handbook/docs/10-lab/10_processes/10.01.goals.html)) be integrated in the [digital-work-lab handbook](https://digital-work-lab.github.io/handbook/), i.e., as a tangible **artifact** of culture?
+**Task**: How could the **values** ([link](https://fs-ise.github.io/handbook/management/statement.html)) be integrated in the [digital-work-lab handbook](https://fs-ise.github.io/handbook/), i.e., as a tangible **artifact** of culture?
 
 ---
 

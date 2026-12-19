@@ -3,7 +3,7 @@ marp: true
 header: 'IDW-07: Collaborative Content Creation'
 theme: ub-theme
 paginate: true
-footer: "<a href='https://github.com/digital-work-lab/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/digital-work-lab/digital-work-lecture/edit/main/slides/07-collaborative-content-creation.md' target='_blank'>🛠️</a>"
+footer: "<a href='https://github.com/fs-ise/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/fs-ise/digital-work-lecture/edit/main/slides/07-collaborative-content-creation.md' target='_blank'>🛠️</a>"
 ---
 
 <!-- _class: lead -->
@@ -136,7 +136,7 @@ In the practice sessions:
 
 ![bg right:45% width:620px](../material/reorder.png)
 
-> \* Note: This session is based on our [peer-reviewed teaching approach](https://digital-work-lab.github.io/rethink-git-teaching/).
+> \* Note: This session is based on our [peer-reviewed teaching approach](https://fs-ise.github.io/rethink-git-teaching/).
 
 <!-- **Preconditions**: 
 - Git installed, username and email set (using the [software carpentry tutorial](https://librarycarpentry.org/lc-git/02-getting-started/index.html))
@@ -543,7 +543,7 @@ Setting: Two authors working on the same document ([paper.md](../material/paper.
 <!-- 
 # Bonus part 2
 
-- Create a fork of the [handbook](https://github.com/digital-work-lab/handbook)
+- Create a fork of the [handbook](https://github.com/fs-ise/handbook)
 - Give your team access to the fork (settings/collaborators)
 - Develop contents
 - Create a pull request (available in the original repository, not the fork)
@@ -666,6 +666,6 @@ Contribute to a real-world GitHub project and gain hands-on experience with:
 - Version control best practices  
 
 🔗 Visit  
-[**digital-work-lab.github.io/open-source-project**](https://digital-work-lab.github.io/open-source-project)
+[**fs-ise.github.io/open-source-project**](https://fs-ise.github.io/open-source-project)
 
 ![bg right:35% width:400px vertical](../assets/images/logo-project.png)

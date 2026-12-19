@@ -3,7 +3,7 @@ marp: true
 header: 'Introduction to Digital Work'
 theme: ub-theme
 paginate: true
-footer: "<a href='https://github.com/digital-work-lab/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/digital-work-lab/digital-work-lecture/edit/main/slides/00-orga.md' target='_blank'>🛠️</a>"
+footer: "<a href='https://github.com/fs-ise/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/fs-ise/digital-work-lecture/edit/main/slides/00-orga.md' target='_blank'>🛠️</a>"
 ---
 
 <!-- _class: centered -->
@@ -154,14 +154,14 @@ We encourage you to share your feedback and suggestions on our teaching material
 
 <br>
 
-<a href="https://github.com/digital-work-lab/literature-review-seminar/issues/new" target="_blank"> ♻️ </a> Provide feedback by submitting an issue
-<a href="https://github.com/digital-work-lab/literature-review-seminar/edit/main/slides/00-orga.md" target="_blank"> 🛠️ </a> Suggest specific changes by directly modifying the content
+<a href="https://github.com/fs-ise/literature-review-seminar/issues/new" target="_blank"> ♻️ </a> Provide feedback by submitting an issue
+<a href="https://github.com/fs-ise/literature-review-seminar/edit/main/slides/00-orga.md" target="_blank"> 🛠️ </a> Suggest specific changes by directly modifying the content
 
 <br>
 
 Your feedback plays a crucial role in helping us align with our core goals of **impact in research, teaching, and practice**. By contributing your suggestions, you help us further our commitment to **rigor**, **openness** and **participation**. Together, we can continuously enhance our work by contributing to **continuous learning** and collaboration across our community.
 
-Visit this <a href="https://digital-work-lab.github.io/handbook/docs/10-lab/10_processes/10.01.goals.html" target="_blank">page</a> to learn more about our goals:  🚀 🛠️ ♻️ 🙏 🧑‍🎓️ . 
+Visit this <a href="https://fs-ise.github.io/handbook/management/statement.html" target="_blank">page</a> to learn more about our goals:  🚀 🛠️ ♻️ 🙏 🧑‍🎓️ . 
 -->
 
 ---
@@ -196,4 +196,4 @@ Materials: available via VC: https://vc.uni-bamberg.de/course/view.php?id=71961 
 
 ## Bachelor's theses
 
-- See information on the [process](https://digital-work-lab.github.io/theses/) and [open topics](https://digital-work-lab.github.io/theses/docs/topics.html)
+- See information on the [process](https://fs-ise.github.io/theses/) and [open topics](https://fs-ise.github.io/theses/docs/topics.html)

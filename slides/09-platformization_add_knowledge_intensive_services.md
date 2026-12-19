@@ -3,7 +3,7 @@ marp: true
 header: 'IDW-10: Knowledge-Intensive Services'
 theme: ub-theme
 paginate: true
-footer: "<a href='https://github.com/digital-work-lab/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/digital-work-lab/digital-work-lecture/edit/main/slides/10-knowledge-intensive-services.md' target='_blank'>🛠️</a>"
+footer: "<a href='https://github.com/fs-ise/digital-work-lecture/issues/new?template=Blank+issue' target='_blank'>♻️</a> <a href='https://github.com/fs-ise/digital-work-lecture/edit/main/slides/10-knowledge-intensive-services.md' target='_blank'>🛠️</a>"
 ---
 
 <!-- _class: lead -->
