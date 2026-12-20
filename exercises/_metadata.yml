@@ -1,0 +1,5 @@
+format:
+  html:
+    css:
+      - ../assets/styles.css
+      - ../assets/exercise.css

@@ -1,0 +1,65 @@
+/* Slide classes carried over from the former Marp theme (assets/template/theme.css). */
+
+/* Lists are block-level as in Marp (reveal.js uses inline-block, which places
+   consecutive lists, e.g., an ordered list followed by a bullet list, side by side). */
+.reveal .slides ol,
+.reveal .slides ul {
+  display: block;
+}
+
+/* Marp "centered": center the slide content vertically and horizontally. */
+.reveal .slides section.centered {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.reveal .slides section.centered > .columns {
+  width: 100%;
+}
+
+/* Marp split backgrounds (![bg right:N%]) are rendered as an image column:
+   the text stays at the top, the image is centered vertically. */
+.reveal .columns:has(> .column.image-column) {
+  display: flex;
+  align-items: stretch;
+}
+
+.reveal .column.image-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+
+.reveal .column.image-column img {
+  max-width: 100%;
+  max-height: 680px;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* Several images (Marp "vertical"): share the available height. */
+.reveal .column.image-column > p:not(:only-of-type) img {
+  max-height: 320px;
+}
+
+/* Marp "must_learn": learning marker in the top right corner. */
+.reveal .slides section.must_learn::after {
+  content: "";
+  position: absolute;
+  top: 90px;
+  right: 0;
+  width: 80px;
+  height: 80px;
+  background: url("images/learning_marker.png") no-repeat center / contain;
+}
+
+/* Marp scoped style on reference slides: hanging indent for each reference. */
+.reveal .slides section.hanging-indent p {
+  padding-left: 36px;
+  text-indent: -36px;
+}

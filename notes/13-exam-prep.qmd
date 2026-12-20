@@ -1,0 +1,8 @@
+---
+title: 'Teaching notes: Exam prep'
+search: false
+aliases:
+- ../docs/13-exam-prep_teaching_notes.html
+---
+
+Leere Klausurbögen mitbringen

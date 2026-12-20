@@ -1,0 +1,27 @@
+---
+title: "Feedback and improvements"
+---
+
+We continuously improve this course based on:
+
+- Student feedback during and after sessions,
+- Formal course evaluations,
+- Instructor and teaching-assistant observations,
+- Technical problems and errors,
+- Reflections after each course iteration.
+
+## Provide feedback
+
+Feedback is welcome throughout the course.
+
+- [Report a problem or suggest an improvement](https://github.com/fs-ise/digital-work-lecture/issues/new/choose)
+- Each slide links to the issue tracker (♻️) and to the source file for suggested changes (🛠️).
+
+## Improvement process
+
+Actionable feedback is documented as a GitHub issue.
+Issues are reviewed during and after the course and linked to the corresponding changes in teaching materials.
+
+- [Open improvement issues](https://github.com/fs-ise/digital-work-lecture/issues)
+- [Completed improvements](https://github.com/fs-ise/digital-work-lecture/issues?q=is%3Aissue+is%3Aclosed)
+- [Course evaluations](evaluations.qmd)

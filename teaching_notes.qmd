@@ -1,0 +1,71 @@
+---
+title: Teaching notes
+search: false
+aliases:
+- docs/teaching_notes.html
+---
+
+::: info
+- [Pedagogical concept](pedagogy.qmd)
+- [Administrative tasks](https://fs-ise.github.io/handbook/teaching/course_overview.html){target="_blank"}
+- [Exams](https://github.com/digital-work-lab/digital-work-lecture-exam){target="_blank"}
+:::
+
+- [Session: Drivers of Change](notes/01-drivers-of-change.qmd){target="_blank"}
+- [Session: Basics of digital work individually](notes/02-basics-of-individual-work.qmd){target="_blank"}
+- [Session: PIM](notes/03-personal-information-management.qmd){target="_blank"}
+- [Session: Excellence](notes/04-excellence.qmd){target="_blank"}
+- [Session: Remote teams](notes/05-remote-teams.qmd){target="_blank"}
+- [Session: Communication](notes/06-communication.qmd){target="_blank"}
+- [Session: Collaborative content creation/Git](notes/07-collaborative-content-creation.qmd){target="_blank"}
+- [Session: Open source work](notes/08-open-source.qmd){target="_blank"}
+- [Session: Platformization](notes/09-platformization.qmd){target="_blank"}
+- [Session: Teaming with (AI) agents](notes/10-teaming-with-ai-agents.qmd){target="_blank"}
+- [Session: Futures](notes/11-futures.qmd){target="_blank"}
+- [Session: Ethics](notes/12-ethics.qmd){target="_blank"}
+- [Session: Exam prep](notes/13-exam-prep.qmd){target="_blank"}
+
+Backup:
+
+- [Session: Knowledge work services](notes/09-platformization_add_knowledge_intensive_services.qmd){target="_blank"}
+
+## Preparation
+
+- [x] Update dates and rooms for sessions
+- [x] VC: create uploads for the summaries (PDFs)
+- [x] Update the rating average in the badge (change the badge-link on index.md) and participation
+- [ ] Note: if the first session for the project is before the lecture, inform students about it via VC messages
+
+See [test exam](exams/test_exam.pdf)
+
+## Week 1: Introduction, topics, and groups
+
+
+Willkommen zur Veranstaltung Einführung in Digital Work
+
+Sehr geehrte Studierende,
+
+herzlich willkommen zur Veranstaltung Einführung in Digital Work.
+
+Sie finden alle administrativen Informationen sowie alle Vorlesungsfolien hier im VC-Kurs. Bitte beachten Sie, dass sämtliche schriftliche Kommunikation sowie alle Informationen ausschließlich hier im VC-Kurs erfolgt bzw. zur Verfügung gestellt wird.
+
+Bei Fragen zur Veranstaltung können Sie sich gern an mich (gerit.wagner@uni-bamberg.de) wenden.
+
+Ich wünsche Ihnen eine erfolgreiche Veranstaltung.
+
+Mit besten Grüßen
+
+Gerit Wagner
+
+## Week 11: Questions/Evaluation/Test-exam
+
+Liebe Studierende,
+
+in der letzten Session haben wir – wie angekündigt – die Möglichkeit, neben der Probeklausur auch offene Fragen zu klären. Wenn Sie Themen oder Fragen einbringen möchten, können Sie diese gerne vorab über folgenden Link einreichen:
+
+👉 https://vc.uni-bamberg.de/mod/feedback/view.php?id=2015435
+
+Außerdem sollten Sie inzwischen den Link zur Kursevaluation erhalten haben. Die Evaluation ist noch bis Freitag geöffnet – aktuell liegt die Rücklaufquote leider noch bei 0 %. Ich würde mich sehr freuen, wenn Sie sich ein paar Minuten Zeit nehmen und daran teilnehmen. Ihre Rückmeldung ist mir wichtig und hilft, den Kurs weiter zu verbessern.
+
+Mit besten Grüßen
+Gerit Wagner

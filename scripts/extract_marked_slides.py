@@ -1,86 +1,94 @@
-import re
-import os
+"""Collect the slides marked as "must learn" into slides/00_learn_markers.qmd.
 
-header = """---
-marp: true
-header: 'Learn Markers'
-theme: ub-theme
-paginate: true
----
+A slide is marked by the `.must_learn` class on its heading, e.g. `## Title {.must_learn}`.
+Slides are grouped by deck (subtitle and title from the deck's front matter).
 
+Run from the repository root:
+
+    python scripts/extract_marked_slides.py
 """
 
-toc = []  # Table of contents storage
-structured_slides = {}  # Dictionary to store slides under their headers
+import re
+from pathlib import Path
+
+import yaml
+
+SLIDES_DIR = Path("slides")
+OUTPUT_FILE = SLIDES_DIR / "00_learn_markers.qmd"
+SKIP = {"00-orga.qmd", OUTPUT_FILE.name}
+REPO_URL = "https://github.com/fs-ise/digital-work-lecture"
+
+HEADER = f"""---
+aliases:
+- ../output/00_learn_markers.html
+pagetitle: Learn Markers
+footer: '[♻️]({REPO_URL}/issues/new?template=Blank+issue){{target="_blank"}} [🛠️]({REPO_URL}/edit/main/{OUTPUT_FILE.as_posix()}){{target="_blank"}}'
+---
+"""
+
+SLIDE_START = re.compile(r"^(## |---\s*$)")
+MUST_LEARN = re.compile(r"^## .*\{[^}]*\.must_learn\b[^}]*\}\s*$")
 
 
-def extract_header(file_content):
-    """Extract the 'header' field from YAML front matter."""
-    match = re.search(r"^header:\s*['\"]?(.*?)['\"]?$", file_content, re.MULTILINE)
-    return match.group(1) if match else "Miscellaneous"  # Default category
+def split_front_matter(text: str) -> tuple[dict, str]:
+    if not text.startswith("---\n"):
+        return {}, text
+    front, body = text[4:].split("\n---\n", 1)
+    return yaml.safe_load(front) or {}, body
 
 
-def extract_must_learn_slides(file_path):
-    """Extract slides with <!-- _class: must_learn -->"""
-    with open(file_path, "r", encoding="utf-8") as file:
-        content = file.read()
+def split_slides(body: str) -> list[str]:
+    """Split a revealjs body at slide boundaries, ignoring code blocks and HTML comments."""
+    slides, current = [], []
+    in_code = in_comment = False
+    for line in body.split("\n"):
+        if not in_comment and re.match(r"^\s*(```|~~~)", line):
+            in_code = not in_code
+        if not in_code and not in_comment and SLIDE_START.match(line) and current:
+            slides.append("\n".join(current))
+            current = []
+        current.append(line)
+        if not in_code:
+            if "<!--" in line and "-->" not in line.split("<!--")[-1]:
+                in_comment = True
+            elif in_comment and "-->" in line:
+                in_comment = False
+    if current:
+        slides.append("\n".join(current))
+    return slides
 
-    section_header = extract_header(content)
-    slides = re.split(r"(?=\n---)", content)
-    must_learn_slides = [slide for slide in slides if "<!-- _class: must_learn -->" in slide]
 
-    return section_header, must_learn_slides
+def deck_label(front: dict, path: Path) -> str:
+    title = front.get("title") or front.get("pagetitle") or path.stem
+    return f"{front['subtitle']}: {title}" if front.get("subtitle") else str(title)
 
 
-def save_extracted_slides(slides_dict, output_file):
-    """Save extracted slides, grouped by header, with a table of contents."""
-    if os.path.exists(output_file):
-        os.remove(output_file)
+def slugify(label: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", label.lower()).strip("-")
 
-    with open(output_file, "w", encoding="utf-8") as file:
-        file.write(header)
 
-        # Generate Table of Contents
-        file.write("\n## Table of Contents\n\n")
-        for section, slides in slides_dict.items():
-            if slides: 
-                anchor = section.lower().replace(" ", "-")
-                file.write(f"- [{section}](#{anchor})\n")
+def collect() -> dict[str, list[str]]:
+    marked: dict[str, list[str]] = {}
+    for path in sorted(SLIDES_DIR.glob("*.qmd")):
+        if path.name in SKIP:
+            continue
+        front, body = split_front_matter(path.read_text(encoding="utf-8"))
+        slides = [s.strip("\n") for s in split_slides(body) if MUST_LEARN.match(s.lstrip("\n").split("\n", 1)[0])]
+        if slides:
+            marked[deck_label(front, path)] = slides
+    return marked
 
-        for section, slides in slides_dict.items():
-            if slides:
-                anchor = section.lower().replace(" ", "-")
 
-                file.write(f"\n---\n\n## {section} <a id='{anchor}'></a>")
-                file.write("\n\n---\n\n".join(slide.lstrip("\n---") for slide in slides))
-
-    print(f"Extracted slides structured under headers and saved to {output_file}")
+def write(marked: dict[str, list[str]]) -> None:
+    parts = [HEADER, "## Table of Contents", ""]
+    parts += [f"- [{label}](#/{slugify(label)})" for label in marked]
+    for label, slides in marked.items():
+        parts += ["", f"# {label} {{#{slugify(label)}}}", ""]
+        parts += ["\n\n".join(slides)]
+    OUTPUT_FILE.write_text("\n".join(parts) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-
-    extracted_slides = []
-    structured_slides = {}
-    # iterate over md files in slides dir
-    for file in os.listdir("slides"):
-        if file in ["00-orga.md", "00_learn_markers.md"]:
-            continue
-
-        print(file)
-        if file.endswith(".md"):
-            input_file = f"slides/{file}"
-            section_header, slides = extract_must_learn_slides(input_file)
-
-            if section_header not in structured_slides:
-                structured_slides[section_header] = []
-
-            structured_slides[section_header].extend(slides)
-
-    structured_slides = dict(sorted(
-        structured_slides.items(),
-        key=lambda x: int(re.search(r'\d+', x[0]).group()) if re.search(r'\d+', x[0]) else float('inf')
-    ))
-
-    output_file = f"slides/00_learn_markers.md"
-    save_extracted_slides(structured_slides, output_file)
-
+    marked = collect()
+    write(marked)
+    print(f"Extracted {sum(len(s) for s in marked.values())} slides from {len(marked)} decks into {OUTPUT_FILE}")

@@ -1,0 +1,8 @@
+---
+title: 'Teaching notes: Excellence'
+search: false
+aliases:
+- ../docs/04_Excellence_teaching_notes.html
+---
+
+TODO: organize typing contest

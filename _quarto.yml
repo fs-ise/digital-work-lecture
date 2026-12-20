@@ -1,0 +1,107 @@
+project:
+  type: website
+  output-dir: _site
+  # Explicit list: other Markdown files (e.g., the Obsidian exercise data) are
+  # course materials that must not be rendered as pages.
+  render:
+    - index.qmd
+    - syllabus.qmd
+    - evaluations.qmd
+    - feedback.qmd
+    - teaching_notes.qmd
+    - pedagogy.qmd
+    - notes/*.qmd
+    - slides/*.qmd
+    - exercises/git_branch/*.qmd
+    - exercises/git_commit/*.qmd
+  resources:
+    - assets/images/learning_marker.png
+    - exercises/gtd/GTD_Worksheet.pdf
+    - exercises/git_commit/rec_dict.patch
+    - exercises/obsidian_exercise/
+    - exercises/obsidian_exercise_solution/
+    - exams/*.pdf
+    - docs/teaching_notes/
+
+metadata-files:
+  - course.yml
+
+execute:
+  freeze: auto
+
+website:
+  title: "Introduction to digital work"
+  description: "Introduction to digital work (offered by Gerit Wagner)"
+  favicon: favicon.ico
+  site-url: https://fs-ise.github.io/digital-work-lecture/
+  repo-url: https://github.com/fs-ise/digital-work-lecture
+  repo-actions: [edit, issue]
+  sidebar:
+    logo: assets/images/IDW-logo.png
+    logo-alt: "Introduction to Digital Work"
+    style: docked
+    search: true
+    contents:
+      - text: Home
+        href: index.qmd
+      - text: Syllabus
+        href: syllabus.qmd
+      - text: Evaluations
+        href: evaluations.qmd
+      - text: Feedback
+        href: feedback.qmd
+    tools:
+      - icon: github
+        href: https://github.com/fs-ise/digital-work-lecture
+        aria-label: Repository
+
+format:
+  html:
+    # Like kramdown (Jekyll): lists may follow a paragraph,
+    # and HTML blocks are kept as raw HTML (not parsed as Markdown).
+    from: markdown+lists_without_preceding_blankline-markdown_in_html_blocks-native_divs
+    # Natural table column widths (no widths derived from the length of "---" separators)
+    columns: 10000
+    # Keep raw HTML tables as written (as Marp/kramdown did)
+    html-table-processing: none
+    toc: false
+    number-sections: false
+    css: assets/styles.css
+    include-after-body: assets/repo-actions-bottom.html
+    link-external-newwindow: true
+
+filters:
+  - custom-callout
+
+# Callouts carried over from the former Jekyll configuration.
+custom-callout:
+  info:
+    title: "Info"
+    icon: true
+    icon-symbol: "ℹ️"
+    color: "#d4a017"
+  warning:
+    title: "Warning"
+    icon: true
+    icon-symbol: "⚠️"
+    color: "#dc3545"
+  deliverable:
+    title: "Deliverable"
+    icon: true
+    icon-symbol: "📦"
+    color: "#d4a017"
+  feedback:
+    title: "Student feedback"
+    icon: true
+    icon-symbol: "💬"
+    color: "#0d6efd"
+  objective:
+    title: "Learning objective"
+    icon: true
+    icon-symbol: "🎯"
+    color: "#0d6efd"
+  see_also:
+    title: "See also"
+    icon: true
+    icon-symbol: "🔗"
+    color: "#198754"

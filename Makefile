@@ -1,57 +1,43 @@
-UID := $(shell id -u)
-GID := $(shell id -g)
-LANG := "en_CA.UTF-8"
+QUARTO ?= quarto
+PYTHON ?= python3
+PORT ?= 8000
 
-LATEX_REF_DOC = --template /assets/basic.tex
+SRC_SLIDES_DIR := slides
+OUT_DIR := _site
+SLIDES_DIR := $(OUT_DIR)/slides
+SLIDES_QMD := $(wildcard $(SRC_SLIDES_DIR)/*.qmd)
+SLIDES_PDF := $(patsubst $(SRC_SLIDES_DIR)/%.qmd,$(SLIDES_DIR)/%.pdf,$(SLIDES_QMD))
 
-PANDOC_CALL = docker run --rm \
-	--volume "`pwd`:/data" \
-	--volume "$(shell readlink -f ./assets)":/assets/ \
-	--user $(shell id -u):$(shell id -g) \
-	pandoc/ubuntu-latex
+.PHONY: help site pdfs all learn-markers test clean
 
-SLIDES_LIST := $(patsubst slides/%.md,%,$(wildcard slides/[0-9][0-9]*.md))
+help:
+	@echo "Targets: site, pdfs, all, learn-markers, test, clean"
 
-# Define a rule to build all slides
-slides: lecture_slides lecture_slides_pdfs
+# Render the website (pages, notes, exercises, and slides)
+site:
+	$(QUARTO) render
 
-lecture_slides: $(addprefix output/,$(addsuffix .html,$(SLIDES_LIST)))
+# Slide PDFs (requires a rendered site and decktape: npm install -g decktape)
+pdfs: $(SLIDES_PDF)
 
-lecture_slides_pdfs: $(addprefix output/,$(addsuffix .pdf,$(SLIDES_LIST)))
+$(SLIDES_DIR)/%.pdf: $(SRC_SLIDES_DIR)/%.qmd _quarto.yml _quarto-pdf.yml scripts/decktape.sh
+	@mkdir -p $(SLIDES_DIR) $(OUT_DIR)/output
+	$(QUARTO) render $< --profile pdf --output-dir $(abspath _pdf-tmp)
+	@mv _pdf-tmp/slides/$*.html $(SLIDES_DIR)/$*-pdf.html
+	@python3 -m http.server $(PORT) --directory $(OUT_DIR) >/dev/null 2>&1 & echo $$! > .server.pid
+	@sleep 2; ./scripts/decktape.sh "http://localhost:$(PORT)/slides/$*-pdf.html" "$@"; status=$$?; \
+	  kill $$(cat .server.pid); rm -f .server.pid $(SLIDES_DIR)/$*-pdf.html; rm -rf _pdf-tmp; exit $$status
+	@# Keep the PDF available under its former URL (output/*.pdf of the Marp build)
+	cp "$@" $(OUT_DIR)/output/$*.pdf
 
-output/%.html: slides/%.md assets/template/theme.css
-	docker run --rm --init -v "$(PWD)":/home/marp/app/ -e LANG=${LANG} -e MARP_USER="${UID}:${GID}" marpteam/marp-cli:v3.4.0 $< --theme-set assets/template/theme.css --html --allow-local-files -o $@
+all: site pdfs
 
-output/%.pdf: slides/%.md assets/template/theme.css
-	docker run --rm --init -v "$(shell pwd)":/home/marp/app/ -v "$(shell pwd)/assets":/home/marp/app/assets -v "$(shell pwd)/material":/home/marp/app/material -e LANG=$(LANG) -e MARP_USER=$(shell id -u):$(shell id -g) marpteam/marp-cli:v3.4.0 /home/marp/app/$< --theme-set /home/marp/app/assets/template/theme.css --pdf --allow-local-files -o /home/marp/app/$@
+# Collect slides marked with {.must_learn} into slides/00_learn_markers.qmd
+learn-markers:
+	$(PYTHON) scripts/extract_marked_slides.py
 
-# Collect all exercise markdown files
-EXERCISE_MD := $(shell find exercises -name '*.md')
-EXERCISE_HTML := $(patsubst %.md,%.html,$(EXERCISE_MD))
+test:
+	$(PYTHON) -m unittest discover -s tests
 
-# Add exercises target
-exercises: $(EXERCISE_HTML)
-
-# Rule to generate HTML in-place (same directory) using Pandoc
-%.html: %.md
-	$(PANDOC_CALL) \
-		--standalone \
-		--from markdown \
-		 --highlight-style=breezedark \
-		--to html5 \
-		--template=/assets/exercise-template.html \
-		--output=/data/$@ /data/$<
-
-lecture_slides_pptx: $(addprefix output/,$(addsuffix .pptx,$(SLIDES_LIST)))
-
-output/%.pptx: slides/%.md assets/template/theme.css
-	docker run --rm --init \
-		-v "$(PWD)":/home/marp/app/ \
-		-e LANG=$(LANG) \
-		-e MARP_USER="$(UID):$(GID)" \
-		marpteam/marp-cli:v3.4.0 \
-		/home/marp/app/$< \
-		--theme-set /home/marp/app/assets/template/theme.css \
-		--pptx \
-		--allow-local-files \
-		-o /home/marp/app/$@
+clean:
+	rm -rf $(OUT_DIR) _freeze _pdf-tmp .quarto

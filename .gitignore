@@ -316,3 +316,11 @@ TSWLatexianTemp*
 *.glstex
 
 # End of https://www.toptal.com/developers/gitignore/api/latex
+
+/.quarto/
+**/*.quarto_ipynb
+_site/
+_freeze/
+_pdf-tmp/
+.server.pid
+__pycache__/

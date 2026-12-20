@@ -1,0 +1,27 @@
+/* Callout boxes used in the exercise notebooks (raw HTML: <div class="callout info">),
+   carried over from the former Pandoc exercise template. */
+div.callout:not(.callout-titled):not(.callout-style-default):not(.callout-style-simple) {
+  border-left: 4px solid #006e58;
+  background-color: #e6f4f1;
+  padding: 1rem;
+  margin: 1rem 0;
+  border-radius: 6px;
+}
+
+div.callout.info {
+  border-left-color: #007acc;
+  background-color: #eaf4fd;
+  color: #003c66;
+}
+
+div.callout.warning {
+  border-left-color: #e6a700;
+  background-color: #fff3cd;
+  color: #664d03;
+}
+
+div.callout.danger {
+  border-left-color: #cc0000;
+  background-color: #ffe6e6;
+  color: #800000;
+}

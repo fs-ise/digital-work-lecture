@@ -1,0 +1,96 @@
+course:
+  id: idw
+  title: Introduction to Digital Work
+  short_title: IDW
+  semester: TBD
+  level: Bachelor
+  language: Sessions in German, Materials in English
+  credits: 6
+  description: Understand how digital technologies reshape work, collaboration, and organizations while building skills for thoughtful analysis and design.
+repository:
+  organization: fs-ise
+  name: digital-work-lecture
+  url: https://github.com/fs-ise/digital-work-lecture
+instructor:
+  name: Prof. Dr. Gerit Wagner
+  name_no_title: Gerit Wagner
+# Sessions are undated until the next offering is scheduled.
+# section_label holds the level shown in the session overview (General, Individual, Team, Crowd).
+events:
+  - session_id: session-00
+    type: lecture
+    title: Orga
+    materials:
+      - type: slides
+        path: slides/00-orga.html
+  - session_id: session-01
+    type: lecture
+    section_label: General
+    materials:
+      - type: slides
+        path: slides/01-drivers-of-change.html
+  - session_id: session-02
+    type: lecture
+    section_label: Individual
+    materials:
+      - type: slides
+        path: slides/02-basics-of-individual-work.html
+  - session_id: session-03
+    type: lecture
+    section_label: Individual
+    materials:
+      - type: slides
+        path: slides/03-personal-information-management.html
+  - session_id: session-04
+    type: lecture
+    section_label: Team
+    materials:
+      - type: slides
+        path: slides/05-remote-teams.html
+  - session_id: session-05
+    type: lecture
+    section_label: Team
+    materials:
+      - type: slides
+        path: slides/06-communication.html
+  - session_id: session-06
+    type: lecture
+    section_label: Team
+    materials:
+      - type: slides
+        path: slides/07-collaborative-content-creation.html
+  - session_id: session-07
+    type: lecture
+    section_label: Crowd
+    materials:
+      - type: slides
+        path: slides/08-open-source.html
+  - session_id: session-08
+    type: lecture
+    section_label: Crowd
+    materials:
+      - type: slides
+        path: slides/09-platformization.html
+  - session_id: session-09
+    type: lecture
+    section_label: Crowd
+    materials:
+      - type: slides
+        path: slides/10-teaming-with-ai-agents.html
+  - session_id: session-10
+    type: lecture
+    section_label: General
+    materials:
+      - type: slides
+        path: slides/11-futures.html
+  - session_id: session-11
+    type: lecture
+    section_label: General
+    materials:
+      - type: slides
+        path: slides/12-ethics.html
+  - session_id: session-12
+    type: lecture
+    materials:
+      - type: slides
+        path: slides/13-exam-prep.html
