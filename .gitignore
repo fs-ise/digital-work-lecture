@@ -322,5 +322,5 @@ TSWLatexianTemp*
 _site/
 _freeze/
 _pdf-tmp/
-.server.pid
+.build/
 __pycache__/

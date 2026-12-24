@@ -1,34 +1,61 @@
 QUARTO ?= quarto
 PYTHON ?= python3
-PORT ?= 8000
+DOCKER_IMAGE ?= digital-work-lecture-decktape
+DECKTAPE_STAMP := .build/decktape-image.stamp
 
 SRC_SLIDES_DIR := slides
 OUT_DIR := _site
 SLIDES_DIR := $(OUT_DIR)/slides
 SLIDES_QMD := $(wildcard $(SRC_SLIDES_DIR)/*.qmd)
 SLIDES_PDF := $(patsubst $(SRC_SLIDES_DIR)/%.qmd,$(SLIDES_DIR)/%.pdf,$(SLIDES_QMD))
+SLIDES_PDF_DEPS := _quarto.yml _quarto-pdf.yml course.yml $(SRC_SLIDES_DIR)/_metadata.yml \
+	$(wildcard assets/*.css assets/*.html assets/*.lua assets/images/*) scripts/decktape.sh Dockerfile
 
-.PHONY: help site pdfs all learn-markers test clean
+# Do not keep incomplete PDFs when a step fails
+.DELETE_ON_ERROR:
+
+.PHONY: help site pdfs decktape-image decktape-image-check all learn-markers test clean
 
 help:
-	@echo "Targets: site, pdfs, all, learn-markers, test, clean"
+	@echo "Targets: site, pdfs, decktape-image, all, learn-markers, test, clean"
 
 # Render the website (pages, notes, exercises, and slides)
 site:
 	$(QUARTO) render
 
-# Slide PDFs (requires a rendered site and decktape: npm install -g decktape)
+# Slide PDFs (require Docker; a rendered site is not needed)
 pdfs: $(SLIDES_PDF)
 
-$(SLIDES_DIR)/%.pdf: $(SRC_SLIDES_DIR)/%.qmd _quarto.yml _quarto-pdf.yml scripts/decktape.sh
-	@mkdir -p $(SLIDES_DIR) $(OUT_DIR)/output
-	$(QUARTO) render $< --profile pdf --output-dir $(abspath _pdf-tmp)
-	@mv _pdf-tmp/slides/$*.html $(SLIDES_DIR)/$*-pdf.html
-	@python3 -m http.server $(PORT) --directory $(OUT_DIR) >/dev/null 2>&1 & echo $$! > .server.pid
-	@sleep 2; ./scripts/decktape.sh "http://localhost:$(PORT)/slides/$*-pdf.html" "$@"; status=$$?; \
-	  kill $$(cat .server.pid); rm -f .server.pid $(SLIDES_DIR)/$*-pdf.html; rm -rf _pdf-tmp; exit $$status
-	@# Keep the PDF available under its former URL (output/*.pdf of the Marp build)
-	cp "$@" $(OUT_DIR)/output/$*.pdf
+# Build the DeckTape image when the Dockerfile changes or the image is missing.
+$(DECKTAPE_STAMP): Dockerfile
+	docker build --tag "$(DOCKER_IMAGE)" .
+	@mkdir -p "$(dir $@)"
+	@touch "$@"
+
+decktape-image-check: $(DECKTAPE_STAMP)
+	@docker image inspect "$(DOCKER_IMAGE)" >/dev/null 2>&1 || $(MAKE) --no-print-directory decktape-image
+
+# Force a rebuild of the DeckTape image
+decktape-image:
+	@rm -f "$(DECKTAPE_STAMP)"
+	@$(MAKE) --no-print-directory "$(DECKTAPE_STAMP)"
+
+# The last step keeps the PDF available under its former URL (output/*.pdf of the Marp build).
+$(SLIDES_DIR)/%.pdf: $(SRC_SLIDES_DIR)/%.qmd $(SLIDES_PDF_DEPS) | decktape-image-check
+	@set -eu; \
+	  tmp_dir="$(abspath _pdf-tmp)/$*"; \
+	  trap 'rm -rf "$$tmp_dir"' EXIT; \
+	  trap 'exit 1' INT TERM; \
+	  mkdir -p "$(SLIDES_DIR)" "$(OUT_DIR)/output" "$$tmp_dir"; \
+	  $(QUARTO) render "$<" --profile pdf --output-dir "$$tmp_dir"; \
+	  docker run --rm \
+	    --env HOST_UID="$$(id -u)" \
+	    --env HOST_GID="$$(id -g)" \
+	    --volume "$(CURDIR):/work" \
+	    --workdir /work \
+	    "$(DOCKER_IMAGE)" \
+	    ./scripts/decktape.sh "_pdf-tmp/$*/slides/$*.html" "$@"; \
+	  cp "$@" "$(OUT_DIR)/output/$*.pdf"
 
 all: site pdfs
 
@@ -40,4 +67,4 @@ test:
 	$(PYTHON) -m unittest discover -s tests
 
 clean:
-	rm -rf $(OUT_DIR) _freeze _pdf-tmp .quarto
+	rm -rf $(OUT_DIR) _freeze _pdf-tmp .build .quarto

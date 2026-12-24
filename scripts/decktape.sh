@@ -1,43 +1,55 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-render_one() {
-  local html="$1"
-  local pdf="$2"
-
-  echo "Decktape: $html -> $pdf"
-
-  decktape \
-    --chrome-arg=--no-sandbox \
-    --chrome-arg=--disable-gpu \
-    -s 1600x900 -p 2000 \
-    reveal "$html" "$pdf"
-}
-
-# --- Single-file mode ---
-# Usage:
-#   ./scripts/decktape.sh path/to/slides/foo.html
-#   ./scripts/decktape.sh path/to/slides/foo.html path/to/slides/foo.pdf
-if [[ $# -ge 1 ]]; then
-  html="$1"
-  pdf="${2:-${html%.html}.pdf}"
-  render_one "$html" "$pdf"
-  exit 0
+# Runs inside the DeckTape Docker image (see Makefile). The HTML file must be one
+# directory below the served root (e.g., ROOT/slides/deck.html), so that relative
+# links to ROOT/site_libs and ROOT/assets resolve.
+if (( $# != 2 )); then
+    echo "Usage: $0 HTML OUTPUT.pdf" >&2
+    exit 2
 fi
 
-# --- List mode (backward compatible) ---
-# Uses QUARTO_PROJECT_OUTPUT_FILES as before
-echo "${QUARTO_PROJECT_OUTPUT_FILES:-}" | while IFS= read -r out; do
-  [[ -z "$out" ]] && continue
+output=$2
+uncompressed="${output%.pdf}.uncompressed.pdf"
+server_root=$(dirname "$(dirname "$1")")
+html=${1#"$server_root"/}
+server_pid=""
+mkdir -p "$(dirname "$output")"
 
-  case "$out" in
-    */slides/*.html)
-      html="$out"
-      pdf="${out%.html}.pdf"
-      render_one "$html" "$pdf"
-      ;;
-    *)
-      echo "Skipping non-slide output: $out"
-      ;;
-  esac
+cleanup() {
+    if [[ -n $server_pid ]]; then
+        kill "$server_pid" 2>/dev/null || true
+        wait "$server_pid" 2>/dev/null || true
+    fi
+    rm -f "$uncompressed"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+python3 -m http.server 8000 --bind 127.0.0.1 \
+    --directory "$server_root" >/tmp/decktape-http.log 2>&1 &
+server_pid=$!
+
+server_ready=false
+for _ in {1..100}; do
+    if python3 -c 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000", timeout=1)' \
+        >/dev/null 2>&1; then
+        server_ready=true
+        break
+    fi
+    sleep 0.1
 done
+if [[ $server_ready != true ]]; then
+    echo "Slide preview server failed to start" >&2
+    exit 1
+fi
+
+decktape \
+    --chrome-arg=--no-sandbox \
+    --chrome-arg=--disable-gpu \
+    -s 1600x900 \
+    -p 2000 \
+    reveal "http://127.0.0.1:8000/$html" "$uncompressed"
+gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook \
+    -dNOPAUSE -dQUIET -dBATCH -sOutputFile="$output" "$uncompressed"
+chown "${HOST_UID:?HOST_UID is required}:${HOST_GID:?HOST_GID is required}" "$output"

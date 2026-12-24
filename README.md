@@ -36,8 +36,11 @@ quarto preview
 # Render the website to _site/
 make site
 
-# Render the website and slide PDFs (requires decktape: npm install -g decktape)
+# Render the website and slide PDFs (requires Docker)
 make all
+
+# Render a single slide deck as PDF
+make _site/slides/01-drivers-of-change.pdf
 ```
 
 Slides are in `slides/`, teaching notes in `notes/`, and exercises in `exercises/`.
