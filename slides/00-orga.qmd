@@ -1,17 +1,10 @@
 ---
 aliases:
 - ../output/00-orga.html
-pagetitle: Introduction to Digital Work
+title: Orga
+subtitle: Lecture, Bachelor
 footer: '[♻️](https://github.com/fs-ise/digital-work-lecture/issues/new?template=Blank+issue){target="_blank"} [🛠️](https://github.com/fs-ise/digital-work-lecture/edit/main/slides/00-orga.qmd){target="_blank"}'
 ---
-
-## Introduction to Digital Work {.centered}
-
-Lecture, Bachelor
-
-Prof. Dr. Gerit Wagner
-Fakultät Wirtschaftsinformatik und Angewandte Informatik
-Universität Bamberg
 
 ## Your Instructor
 

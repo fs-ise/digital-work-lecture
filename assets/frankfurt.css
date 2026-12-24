@@ -1,7 +1,7 @@
 /* --- header sizing + spacing --- */
 :root {
   --fs-header-h: 60px;              /* smaller now, just for logo/title block */
-  --brand-color: #002EFF;   /* Frankfurt blue from the logo */
+  --brand-color: #002EFF;           /* Frankfurt blue from the logo */
   --font-family: "Source Sans Pro", sans-serif;
   --font-size: 28px;
 }
@@ -45,22 +45,6 @@ body,
   height: calc(var(--fs-header-h) - 24px);  /* header height minus padding */
 }
 
-/* custom slide number  */
-#custom-slide-number {
-  position: fixed;
-  bottom: 20px;
-  right: 30px;
-  background-color: #003366; /* Frankfurt blue */
-  color: #ffffff;
-  padding: 6px 12px;
-  border-radius: 10px;
-  font-size: 1em;
-  font-weight: 600;
-  z-index: 1000;
-  opacity: 0.9;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-}
-
 /* IMPORTANT: no extra margin-top — don't push slides down */
 .reveal .slides{
   margin-top: 0 !important;
@@ -77,7 +61,6 @@ body,
 .reveal .popup { z-index: 9999 !important; }
 
 .reveal .controls,
-
 .reveal .progress {
   z-index: 200 !important;
   height: 7px;
@@ -95,18 +78,56 @@ body,
   }
 }
 
-
 .reveal .slides section aside {
   position: absolute;
-  bottom: 0.5em;    /* move closer or further from the bottom */
+  bottom: 0.5em;       /* move closer or further from the bottom */
   left: 0;
   width: 100%;
-  text-align: left;   /* or left/right, as you prefer */
+  text-align: left;    /* or left/right, as you prefer */
   font-size: 0.8em;
 }
 
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4 {
+  color: #000;
+  font-family: var(--font-family);
+  font-weight: 600;
+  line-height: 1.2;
+  text-transform: none;
+}
+
 .reveal h2 {
+  margin-top: 0;
   margin-bottom: 1em;  /* Increase to 1.5em or 2em if you want more space */
+}
+
+.reveal .slides section.level2 {
+  top: 0 !important;
+  padding-top: 0;
+}
+
+.reveal .slides section.level2 > h2:first-child {
+  margin-top: 0;
+}
+
+.reveal .slides section {
+  padding-top: 0;
+}
+
+.reveal .slides section ul,
+.reveal .slides section ol {
+  margin-top: 0.35em;
+  margin-bottom: 0.35em;
+}
+
+.reveal .slides section li {
+  margin-bottom: 0.25em;
+}
+
+.reveal .columns {
+  gap: 1.2em;
 }
 
 .reveal .slides section.level1.center {
@@ -126,13 +147,12 @@ body,
   top: -60px;            /* move slide content up; tweak -20px / -60px etc. */
 }
 
-
 .reveal .smaller {
-  font-size: 0.8em;   /* 80% of normal */
+  font-size: 0.8em;      /* 80% of normal */
 }
 
 .reveal .much_smaller {
-  font-size: 0.6em;   /* 80% of normal */
+  font-size: 0.6em;      /* 60% of normal */
 }
 
 /* shrink the clickable area */
@@ -156,22 +176,73 @@ body,
   line-height: 1 !important;
 }
 
-/* Quarto revealjs title slide */
+/* Full-bleed cover. All selectors are title-slide-specific so content slides retain
+   their existing layout and typography. */
+.reveal .slides section#title-slide {
+  box-sizing: border-box;
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0;
+  box-shadow: none;
+  overflow: hidden;
+  text-align: left;
+}
+
+.reveal section#title-slide .title-slide-content {
+  box-sizing: border-box;
+  width: 54%;
+  padding: 0 7.5% 2% 4.5%;
+}
+
 .reveal section#title-slide h1.title {
-  font-size: 2.2em;   /* shrink title */
-  line-height: 1.1;
-  margin-bottom: 0.35em;
+  max-width: 10.5em;
+  margin: 0 0 0.42em;
+  color: #082d50;
+  font-size: clamp(1.65em, 3.4vw, 2.3em);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
 }
 
-.reveal section#title-slide p.subtitle {
-  font-size: 1.25em;  /* grow subtitle */
-  font-weight: 500;
-  margin: 0 0 1.2em 0;
+.reveal section#title-slide p.course-title {
+  margin: 0 0 0.8em;
+  color: #174d73;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.025em;
 }
 
-.reveal section#title-slide .quarto-title-authors .quarto-title-author-name {
-  font-size: 1.05em;  /* slightly larger author */
-  margin-top: 0.2em;
+.reveal section#title-slide p.session-meta {
+  margin: 0;
+  color: #53768e;
+  font-size: 0.72em;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+}
+
+/* The shared header is outside Reveal's slide tree; suppress it only while the
+   cover is the current slide. */
+body:has(.reveal section#title-slide.present) #fs-header {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .reveal section#title-slide .title-slide-content {
+    width: 56%;
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .reveal section#title-slide h1.title {
+    font-size: clamp(1.5em, 3.5vw, 2em);
+  }
 }
 
 /* Learning objectives box */
@@ -183,9 +254,8 @@ body,
   border-radius: 6px;
 }
 
-/* Title with icon */
 .learning-objectives::before {
-  content: "🎯 Learning objectives";
+  content: "Learning objectives";
   display: block;
   font-weight: 700;
   margin-bottom: 0.5rem;
@@ -220,10 +290,6 @@ body,
 
 .slide-menu.slide-menu--left.active {
   width: 400px !important;
-}
-
-.reveal .title-slide {
-  position: relative;
 }
 
 .reveal .title {
@@ -282,7 +348,6 @@ body,
   font-size: 0.9em;   /* increase as needed (1.3–1.6 works well) */
   line-height: 1.4;
 }
-
 
 .design-card {
   border: 2px solid #ddd;
@@ -363,105 +428,6 @@ body,
   font-size: 18px;
   font-weight: 700;
 }
-
-.reveal .star-schema-layout {
-  position: relative;
-  isolation: isolate;
-  display: block;
-  width: 100%;
-}
-
-.reveal .star-schema-diagram {
-  position: relative;
-  z-index: 0;
-  min-width: 0;
-}
-
-.reveal .star-schema-diagram svg {
-  display: block;
-  width: 35% !important;
-  height: auto !important;
-  max-width: none !important;
-  margin: 0 auto;
-}
-
-.reveal .star-schema-note {
-  position: absolute;
-  left: 77%;
-  top: 50%;
-  width: 22%;
-  transform: translateY(-50%);
-  z-index: 2;
-  color: #c62828;
-  font-size: 1.1em;
-  font-weight: 700;
-  line-height: 1.25;
-  border-left: 4px solid currentColor;
-  padding: 0.4em 0 0.4em 0.7em;
-}
-
-.reveal .star-schema-layout .star-schema-connector {
-  position: absolute;
-  left: 57.3%;
-  top: 56%;
-  z-index: 1;
-  width: 20.3%;
-  height: 0;
-  border-top: 3px solid #c62828;
-  transform: rotate(-19.5deg);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  pointer-events: none;
-}
-
-.reveal .star-schema-layout .star-schema-connector.visible {
-  opacity: 1;
-}
-
-.reveal .star-schema-row-highlight {
-  position: absolute;
-  left: 41.2%;
-  top: 58.2%;
-  z-index: 1;
-  width: 16.6%;
-  height: 9.3%;
-  box-sizing: border-box;
-  border: 3px solid #c62828;
-  border-radius: 5px;
-  clip-path: inset(0 100% 0 0);
-  opacity: 0;
-  pointer-events: none;
-  transition: clip-path 0.65s ease, opacity 0.15s ease;
-}
-
-.reveal .star-schema-row-highlight.visible {
-  clip-path: inset(0);
-  opacity: 1;
-}
-
-@media (max-width: 900px) {
-  .reveal .star-schema-diagram svg {
-    width: 70% !important;
-  }
-
-  .reveal .star-schema-note {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: auto;
-    transform: none;
-    margin-top: 0.75rem;
-  }
-
-  .reveal .star-schema-connector {
-    display: none;
-  }
-
-  .reveal .star-schema-row-highlight {
-    display: none;
-  }
-}
-
 
 .reveal .slides section#eval-slide {
   position: relative;

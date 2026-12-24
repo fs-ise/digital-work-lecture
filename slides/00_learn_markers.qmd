@@ -1,7 +1,7 @@
 ---
 aliases:
 - ../output/00_learn_markers.html
-pagetitle: Learn Markers
+title: Learn Markers
 footer: '[♻️](https://github.com/fs-ise/digital-work-lecture/issues/new?template=Blank+issue){target="_blank"} [🛠️](https://github.com/fs-ise/digital-work-lecture/edit/main/slides/00_learn_markers.qmd){target="_blank"}'
 ---
 

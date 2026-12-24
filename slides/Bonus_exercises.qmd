@@ -1,7 +1,7 @@
 ---
 aliases:
 - ../bonus/Bonus_exercises.html
-pagetitle: Introduction to Digital Work
+title: Bonus exercises
 footer: '[♻️](https://github.com/fs-ise/digital-work-lecture/issues/new?template=Blank+issue){target="_blank"} [🛠️](https://github.com/fs-ise/digital-work-lecture/edit/main/slides/Bonus_exercises.qmd){target="_blank"}'
 ---
 

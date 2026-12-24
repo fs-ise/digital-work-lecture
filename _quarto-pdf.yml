@@ -4,3 +4,9 @@ format:
     pdf-separate-fragments: false
     menu: false
     chalkboard: false
+    # The footer only contains edit links, which are not useful in the PDF.
+    include-in-header:
+      - text: |
+          <style>
+          .reveal .footer { display: none !important; }
+          </style>

@@ -15,6 +15,7 @@ project:
     - exercises/git_branch/*.qmd
     - exercises/git_commit/*.qmd
   resources:
+    - assets/images/cover_slide.jpg
     - assets/images/learning_marker.png
     - exercises/gtd/GTD_Worksheet.pdf
     - exercises/git_commit/rec_dict.patch

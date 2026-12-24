@@ -63,3 +63,14 @@
   padding-left: 36px;
   text-indent: -36px;
 }
+
+/* Decks without level-1 sections have an empty menu bar: keep its height, so that
+   the slide number is not cut off at the bottom. */
+.menubar {
+  min-height: 2em;
+}
+
+/* No footer (edit links) on the cover. */
+body:has(.reveal section#title-slide.present) .reveal .footer {
+  display: none !important;
+}

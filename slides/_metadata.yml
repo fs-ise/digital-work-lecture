@@ -1,3 +1,6 @@
+# Cover of the title slide; a deck can set its own title-slide-image.
+title-slide-image: "../assets/images/cover_slide.jpg"
+
 format:
   revealjs:
     # Marp (markdown-it) converts single newlines to line breaks, allows lists directly

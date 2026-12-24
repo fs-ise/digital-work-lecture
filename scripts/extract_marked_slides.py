@@ -21,7 +21,7 @@ REPO_URL = "https://github.com/fs-ise/digital-work-lecture"
 HEADER = f"""---
 aliases:
 - ../output/00_learn_markers.html
-pagetitle: Learn Markers
+title: Learn Markers
 footer: '[♻️]({REPO_URL}/issues/new?template=Blank+issue){{target="_blank"}} [🛠️]({REPO_URL}/edit/main/{OUTPUT_FILE.as_posix()}){{target="_blank"}}'
 ---
 """
